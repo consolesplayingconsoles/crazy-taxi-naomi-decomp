@@ -1,0 +1,7 @@
+# The decomp's status, read by tools/progress.py for the badge. Tick each one reached: [x]; [?] = not tested yet, [ ] = tested and not reached. Each needs the ones above it.
+# A line with three marks is [Flycast] [NAOMI] [Native]: the badge shows those lines as a grid, one check per line in each column.
+MODE: equivalent
+[x] [x] [ ] BUILDS FROM C
+[x] [x] [ ] BOOTS TO MENU
+[x] [x] [ ] PLAYABLE
+[x] [x] [ ] STABLE

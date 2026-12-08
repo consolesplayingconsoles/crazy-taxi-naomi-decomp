@@ -1,0 +1,3 @@
+# Library code (not the game's). Ranges read off where the SDK-signature and Dreamcast-decomp names fall.
+range 0c05f620 0c07e540 NAOMI library (nl*, sprites, textures) and the C runtime
+range 0c07e540 0c095000 SDK libraries

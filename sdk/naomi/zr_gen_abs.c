@@ -1,0 +1,123 @@
+/* Library code: C that behaves like this game's own bytes. */
+/* Straight-line functions with calls and guards (batch gen_abs): generated from the code and checked by tests. Calls are
+   to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
+
+int _divls(void);
+int FUN_0c0e509a(int a4, int a5, int a6);
+struct o2A_short { char p[0x2A]; short v; };
+
+
+
+int FUN_0c0e509a(int a4, int a5, int a6)
+{
+    int stk[3];
+
+    register int R1;
+    register int R2;
+    register int R12;
+    register int R13;
+    register int T_;
+    register int v0_0;
+    register int v0_1;
+    register int v0_2;
+    v0_0 = a4;
+    v0_1 = a5;
+    v0_2 = a6;
+    *(unsigned int *)(((int)stk + 8)) = v0_0;
+    *(unsigned int *)(((int)stk + 4)) = v0_1;
+    *(unsigned short *)(((((int)stk + 0) + 0x2) + 0x0)) = v0_2;
+    v0_1 = *(int *)(((int)stk + 8));
+    v0_2 = *(signed char *)((v0_1 + 0x9));
+    v0_0 = ((v0_2 & 0x3));
+    v0_1 = ((*(int *)((v0_1 + 0xC))));
+    if (((v0_2 & 0x3) == 0)) goto L_C0E50C6;
+    if ((v0_0 == 1)) goto L_C0E50CC;
+    if ((v0_0 == 2)) goto L_C0E50D2;
+    L_C0E50D8:;
+    v0_2 = *(signed char *)(((*(int *)(((int)stk + 8))) + 0x8));
+    v0_0 = (v0_2);
+    if ((v0_2 == 0)) goto L_C0E50F0;
+    if ((v0_0 == 1)) goto L_C0E50F6;
+    if ((v0_0 == 2)) goto L_C0E50FC;
+    if ((v0_0 == 3)) goto L_C0E50FC;
+    L_C0E5102:;
+    v0_2 = *(int *)(((int)stk + 4));
+    v0_0 = (v0_2);
+    if ((v0_2 == 0)) goto L_C0E5134;
+    if ((v0_0 == 1)) goto L_C0E5140;
+    if ((v0_0 == 2)) goto L_C0E5148;
+    if ((v0_0 == 3)) goto L_C0E5168;
+    if ((v0_0 == 4)) goto L_C0E5170;
+    if ((v0_0 == 5)) goto L_C0E5178;
+    if ((v0_0 == 6)) goto L_C0E5190;
+    if ((v0_0 == 7)) goto L_C0E51A2;
+    if ((v0_0 == 8)) goto L_C0E51B0;
+    if ((v0_0 == 9)) goto L_C0E51C2;
+    if ((v0_0 == 10)) goto L_C0E51F0;
+    v0_0 = (0xFFFFFFFF);
+    L_C0E5202:;
+    return v0_0;
+    L_C0E51F0:;
+    v0_0 = ((unsigned char)(*(signed char *)(((*(int *)(((int)stk + 8))) + 0x1E))));
+    goto L_C0E5202;
+    L_C0E51C2:;
+    v0_0 = *(int *)(((int)stk + 8));
+    v0_1 = (v0_0);
+    if (((*(signed char *)((v0_0 + 0x1F))) == 0)) goto L_C0E51D2;
+    v0_0 = (0x0);
+    goto L_C0E5202;
+    L_C0E51D2:;
+    v0_0 = *(short *)((v0_1 + 0x16));
+    v0_1 = (((unsigned int)((unsigned int)((unsigned int)(unsigned short)v0_0 >> 2) >> 2) >> 2));
+    if ((((unsigned int)((unsigned int)((unsigned int)(unsigned short)v0_0 >> 2) >> 2) >> 2) != 0)) goto L_C0E51E8;
+    v0_0 = (0x1);
+    goto L_C0E5202;
+    L_C0E51E8:;
+    v0_0 = (v0_1);
+    goto L_C0E5202;
+    L_C0E51B0:;
+    v0_0 = (((int)((unsigned char)(*(signed char *)(((*(int *)(((int)stk + 8))) + 0x33))) & 0xF0) >> 4));
+    goto L_C0E5202;
+    L_C0E51A2:;
+    v0_0 = (((unsigned char)(*(signed char *)(((*(int *)(((int)stk + 8))) + 0x33))) & 0xF));
+    goto L_C0E5202;
+    L_C0E5190:;
+    v0_0 = ((unsigned char)(*(signed char *)((((((*(short *)(((int)stk + 2))) << 2) + (*(int *)(((int)stk + 8)))) + 0x32) + 0x0))));
+    goto L_C0E5202;
+    L_C0E5178:;
+    v0_0 = ((unsigned char)(*(signed char *)((((((*(short *)(((int)stk + 2))) << 2) + (*(int *)(((int)stk + 8)))) + 0x31) + 0x0))));
+    goto L_C0E5202;
+    L_C0E5170:;
+    v0_0 = (R13);
+    goto L_C0E5202;
+    L_C0E5168:;
+    v0_0 = (v0_1);
+    goto L_C0E5202;
+    L_C0E5148:;
+    v0_0 = (((int)((int)((int)((int)((v0_1 << 2) << 1) / (int)R12)) / (int)R13)));
+    goto L_C0E5202;
+    L_C0E5140:;
+    v0_0 = (R12);
+    goto L_C0E5202;
+    L_C0E5134:;
+    v0_0 = ((unsigned short)((((struct o2A_short *)((*(int *)(((int)stk + 8)))))->v)));
+    goto L_C0E5202;
+    L_C0E50FC:;
+    R12 = (0x4);
+    goto L_C0E5102;
+    L_C0E50F6:;
+    R12 = (0x8);
+    goto L_C0E5102;
+    L_C0E50F0:;
+    R12 = (0x10);
+    goto L_C0E5102;
+    L_C0E50D2:;
+    R13 = (0x4);
+    goto L_C0E50D8;
+    L_C0E50CC:;
+    R13 = (0x2);
+    goto L_C0E50D8;
+    L_C0E50C6:;
+    R13 = (0x1);
+    goto L_C0E50D8;
+}

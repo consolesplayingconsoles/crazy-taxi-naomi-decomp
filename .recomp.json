@@ -1,0 +1,30 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Crazy Taxi",
+  "system": "NAOMI",
+  "type": "decomp",
+  "original": {
+    "region": "World",
+    "serial": "840-0002C"
+  },
+  "project": "Crazy Taxi (NAOMI) decomp",
+  "status": "complete",
+  "toolchain": "dc-decomp-kickoff",
+  "approach": "Names applied from the SDK and from the Dreamcast Crazy Taxi decomp, one assembly file per function, rebuilt byte for byte; a function is done when its C behaves like the original",
+  "maintainers": [
+    {
+      "name": "consolesplayingconsoles",
+      "link": "https://github.com/consolesplayingconsoles"
+    }
+  ],
+  "links": [
+    {
+      "label": "Dreamcast Crazy Taxi decomp",
+      "url": "https://github.com/consolesplayingconsoles/crazy-taxi-decomp"
+    },
+    {
+      "label": "dc-decomp-kickoff",
+      "url": "https://github.com/consolesplayingconsoles/dc-decomp-kickoff"
+    }
+  ]
+}

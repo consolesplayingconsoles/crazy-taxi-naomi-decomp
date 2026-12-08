@@ -1,0 +1,204 @@
+/* Library code: C that behaves like this game's own bytes. */
+/* Straight-line functions with calls and guards (batch gen_t): generated from the code and checked by tests. Calls are
+   to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
+
+int ADXCRS_Lock(void);
+int ADXCRS_Unlock(void);
+int ADXF_Stop(int);
+int FUN_0c01e822(int, int, int, int, int);
+int FUN_0c01fe82(int);
+int FUN_0c0321d4(int, int);
+int FUN_0c0341a6(int, int);
+int FUN_0c034314(int, int, int);
+int FUN_0c034c26(int);
+int FUN_0c034e2c(int);
+int FUN_0c0366b4(int);
+int FUN_0c03bd28(int, int, int, int, int);
+int FUN_0c0546fe(int, int, int, int);
+int FUN_0c0553b6(int, int, int);
+int FUN_0c0556ce(int, int, int);
+int FUN_0c0558f8(int, int, int, int);
+int FUN_0c085752(int, int);
+int FUN_0c0bbbf4(int);
+int FUN_0c0c4322(int);
+int FUN_0c0c4580(void);
+int FUN_0c0c465c(int);
+int FUN_0c0c74a4(void);
+int FUN_0c0cc3f8(int);
+int FUN_0c0cee6a(int);
+int FUN_0c0cf908(void);
+int FUN_0c0cfaf2(int);
+int FUN_0c0d1854(int);
+int FUN_0c0d2040(int, int);
+int FUN_0c0da2e0(void);
+int FUN_0c0db0a0(int, int);
+int nlPrintf(int, ...);
+int FUN_0c0db4d0(int, int);
+int FUN_0c0dbda0(int);
+int nlPopMatrix(int);
+int nlPushMatrix(int);
+int FUN_0c0dcca0(int);
+int FUN_0c0dce80(int, int, float);
+int FUN_0c0de2c0(int);
+extern int FUN_0c0e15d4();
+int FUN_0c0e19aa(int, int, int);
+int FUN_0c0e19d0(int);
+int FUN_0c0e19f2(void);
+int FUN_0c0e1dc4(int);
+int FUN_0c0e262a(int);
+int _modls(void);
+int _quick_evn_mvn(void);
+int _quick_odd_mvn(int);
+int FUN_0c229734(void);
+int FUN_0c233692(int, int, int);
+extern int _builtin_get_imask(void);
+extern void _builtin_set_imask(int);
+int adxf_SetCmdHstry(int, int, int, int, int);
+int buMountDisk(int, int, int);
+int memset(int, int, int);
+extern int mwRnaErrCallFunc();
+int syBtCfgSet(int, int, int);
+int thunk_FUN_0c0e2a4c(int);
+int vmsfs_c_getstate(int);
+int vmsfs_c_setfname(int, int, int);
+int vmsfs_c_setfunc(int, int);
+int vmsfs_c_setparam(int, int, int, int, int, int, int);
+int FUN_0c034f6c(int a4, int a5, int a6);
+int FUN_0c035ad6(int a4, int a5);
+int FUN_0c03c65c(int a4);
+int FUN_0c03c6ac(int a4);
+int FUN_0c03c70c(int a4);
+int FUN_0c04e5b8(int a4, int a5);
+int FUN_0c0555ca(int a4, int a5, int a6, int a7);
+int FUN_0c07dcea(int a4);
+int FUN_0c078d72(int a4, int a5);
+int FUN_0c08448c(int a4);
+int FUN_0c0373e0(int a4);
+int FUN_0c0a44c6(int a4, int a5);
+int FUN_0c0a4bb2(int a4);
+int FUN_0c0ae09a(void);
+int FUN_0c03f450(int a4);
+int FUN_0c0a9592(int a4, int a5, int a6, int a7);
+int FUN_0c0cdff2(void);
+void FUN_0c0ce6a8(int a4, int a5);
+void FUN_0c0cec9a(int a4);
+int FUN_0c0d2060(int a4);
+int FUN_0c0e1852(int a4, int a5, int a6);
+int FUN_0c0e4f04(int a4, int a5);
+int ADXF_Close(int a4);
+float FUN_0c01e79a(int a4, int a5);
+int FUN_0c016c10(int a4);
+int FUN_0c01fb04(void);
+int FUN_0c0236ce(int a4);
+int FUN_0c03f63c(int a4, int a5);
+int FUN_0c054c3c(int a4);
+int FUN_0c054ccc(int a4, int a5, int a6, int a7);
+int FUN_0c055874(void);
+int FUN_0c085704(int a4);
+int FUN_0c0cf11c(int a4, int a5);
+float FUN_0c0d7114(int a4, int a5);
+int FUN_0c0b3254(int a4);
+int ntInfExit(void);
+int FUN_0c0f30f8(int a4, int a5);
+int kmChangeContextColorClamp(int a4);
+int search_fat_used(int a4);
+int fmMngNum2Bit(int a4, int a5, int a6);
+int FUN_0c22ca1a(int a4, int a5, int a6, int a7);
+int syCfgGetSoundMode(int a4, int a5, int a6);
+void kmiRegisterPhIntHandler(int a4);
+int buDeleteFile(int a4, int a5);
+struct o1B0_uint { char p[0x1B0]; unsigned int v; };
+struct o20C_uint { char p[0x20C]; unsigned int v; };
+struct o210_uint { char p[0x210]; unsigned int v; };
+struct o25C_uint { char p[0x25C]; unsigned int v; };
+struct o274_float { char p[0x274]; float v; };
+struct o278_float { char p[0x278]; float v; };
+struct o294_int { char p[0x294]; int v; };
+struct o2C4_uint { char p[0x2C4]; unsigned int v; };
+struct o2CC_uint { char p[0x2CC]; unsigned int v; };
+struct o2D4_uint { char p[0x2D4]; unsigned int v; };
+struct o304_int { char p[0x304]; int v; };
+struct o31C_uint { char p[0x31C]; unsigned int v; };
+struct o34_float { char p[0x34]; float v; };
+struct o3AC_int { char p[0x3AC]; int v; };
+struct o3AC_uint { char p[0x3AC]; unsigned int v; };
+struct o3CE_short { char p[0x3CE]; short v; };
+struct o40_int { char p[0x40]; int v; };
+struct o48C_int { char p[0x48C]; int v; };
+struct o508_int { char p[0x508]; int v; };
+struct o50C_int { char p[0x50C]; int v; };
+struct o524_int { char p[0x524]; int v; };
+struct o524_uint { char p[0x524]; unsigned int v; };
+struct o528_uint { char p[0x528]; unsigned int v; };
+struct o530_int { char p[0x530]; int v; };
+struct o57C_int { char p[0x57C]; int v; };
+struct o6E_short { char p[0x6E]; short v; };
+struct o6E_ushort { char p[0x6E]; unsigned short v; };
+struct o74_float { char p[0x74]; float v; };
+struct o78_uint { char p[0x78]; unsigned int v; };
+struct o80_uint { char p[0x80]; unsigned int v; };
+struct o84_int { char p[0x84]; int v; };
+struct o84_uint { char p[0x84]; unsigned int v; };
+struct o88_uint { char p[0x88]; unsigned int v; };
+struct oA4_int { char p[0xA4]; int v; };
+struct oA4_uint { char p[0xA4]; unsigned int v; };
+struct oAC_int { char p[0xAC]; int v; };
+struct oBC_int { char p[0xBC]; int v; };
+struct oC0_int { char p[0xC0]; int v; };
+struct o2E_ushort { char p[0x2E]; unsigned short v; };
+struct o30_float { char p[0x30]; float v; };
+struct o38_float { char p[0x38]; float v; };
+struct o54_float { char p[0x54]; float v; };
+struct o5C_float { char p[0x5C]; float v; };
+struct o8_float { char p[0x8]; float v; };
+struct o8C_float { char p[0x8C]; float v; };
+struct o94_float { char p[0x94]; float v; };
+struct o98_float { char p[0x98]; float v; };
+struct oA0_float { char p[0xA0]; float v; };
+struct o0_int { int v; };
+struct o0_uint { unsigned int v; };
+struct o10_int { char p[0x10]; int v; };
+struct o14_int { char p[0x14]; int v; };
+struct o4_int { char p[0x4]; int v; };
+struct o4_uint { char p[0x4]; unsigned int v; };
+struct o8_int { char p[0x8]; int v; };
+struct o8_uint { char p[0x8]; unsigned int v; };
+struct oC_int { char p[0xC]; int v; };
+
+
+int FUN_0c0e4f04(int a4, int a5)
+{
+    int t0;
+    int t1;
+    int t2;
+    int t6;
+    int t10;
+    int t11;
+    int stk[4];
+
+    *(unsigned int *)(((int)stk + 12)) = a4;
+    *(unsigned short *)(((((int)stk + 4) + 0x6) + 0x0)) = a5;
+    t0 = *(int *)(((int)stk + 12));
+    *(unsigned int *)(((int)stk + 4)) = (t0 + 0x9);
+    t1 = *(short *)(((int)stk + 10));
+    if (t1 != 1) {
+        if (t1 != 2) {
+            t11 = t1;
+            if (t1 != 4) {
+            } else {
+                t2 = *(signed char *)(((t0 + 0x9) + 0x0));
+                *(unsigned char *)(((t0 + 0x9) + 0x0)) = ((t2 & 0x80) | 0x2);
+                t11 = ((t2 & 0x80) | 0x2);
+            }
+        } else {
+            t6 = *(signed char *)(((t0 + 0x9) + 0x0));
+            *(unsigned char *)(((t0 + 0x9) + 0x0)) = ((t6 & 0x80) | 0x1);
+            t11 = ((t6 & 0x80) | 0x1);
+        }
+    } else {
+        t10 = *(signed char *)(((t0 + 0x9) + 0x0));
+        *(unsigned char *)(((t0 + 0x9) + 0x0)) = (t10 & 0x80);
+        t11 = (t10 & 0x80);
+    }
+    return t11;
+}

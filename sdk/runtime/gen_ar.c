@@ -1,0 +1,135 @@
+/* Straight-line functions with calls and guards (batch gen_ar): generated from the code and checked by tests. Calls are
+   to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
+
+struct o0_uint { unsigned int v; };
+struct o4_int { char p[0x4]; int v; };
+struct o4_uint { char p[0x4]; unsigned int v; };
+struct o8_int { char p[0x8]; int v; };
+int FUN_0c070f60(int a4, int a5);
+int FUN_0c07e3d2(int a4);
+
+int FUN_0c070f60(int a4, int a5)
+{
+    int stk[8];
+    register int t0;
+    register int t1;
+    register int t6;
+    int t5;
+    register int t7;
+    register int t14;
+    register int t15;
+    register int t16;
+    register int t2;
+    register int t20;
+    register int t24;
+    register int t12;
+    register int t29;
+
+    *(unsigned int *)(((int)stk + 0)) = 0xC2BE220;
+    if (a4 == 16) {
+        t0 = 0x0;
+        t1 = 0x0;
+        t2 = 0xFFFFFFFF;
+        for (;;) {
+            *(unsigned int *)(((int)stk + 4)) = ((t1 << 1) + (*(int *)(((int)stk + 0))));
+            t5 = 0x1;
+            t6 = 0x0;
+            t7 = ((t1 << 2) << 2);
+            for (;;) {
+                if (((*(short *)(((*(int *)(((int)stk + 4))) + 0x0))) & t5) == 0) {
+                    t12 = t0 == 0;
+                    t0 = (t0 + 0x1);
+                    if (t12) {
+                        t2 = t7;
+                    }
+                    if ((int)t0 < (int)((int)(a5 + 0xF) >> 4)) {
+                    } else {
+                        break;
+                    }
+                } else {
+                    t0 = 0x0;
+                }
+                t6 = (t6 + 0x1);
+                t5 = (t5 + t5);
+                t7 = (t7 + 0x1);
+                if ((int)t6 >= (int)0x10) {
+                    break;
+                }
+            }
+            t1 = (t1 + 0x1);
+            if ((int)t1 >= (int)0x4) {
+                break;
+            }
+        }
+        t20 = t2;
+        t24 = t0;
+    } else {
+        t14 = (*(int *)(((int)stk + 0)));
+        t15 = 0x0;
+        t16 = 0x0;
+        for (;;) {
+            if (((*(short *)((t14 + 0x0))) & (((int)0x1 << (int)((int)(a5 + 0xF) >> 4)) - 1)) == 0) {
+                break;
+            }
+            t16 = (t16 + 0x1);
+            t15 = (t15 + 0x10);
+            t14 = (t14 + 0x2);
+            if ((int)t16 >= (int)0x4) {
+                if ((int)0x0 < (int)((int)(a5 + 0xF) >> 4)) {
+                    return 0xFFFFFFFF;
+                }
+                return 0xFFFFFFFF;
+            }
+        }
+        t20 = t15;
+        t24 = ((int)(a5 + 0xF) >> 4);
+    }
+    t29 = t20;
+    if ((int)t24 < (int)((int)(a5 + 0xF) >> 4)) {
+        return 0xFFFFFFFF;
+    }
+    return t29;
+}
+
+int FUN_0c07e3d2(int a4)
+{
+    register int t0;
+    register int t1;
+    register int t3;
+    register int t2;
+
+    if ((*(int *)0xC1FF40C) != 1) {
+        (((struct o4_uint *)0xC1FEFB4)->v) = ((signed char)(((a4 << 2) + a4) << 2) + 0xC1FEFCC);
+    } else {
+        (((struct o4_uint *)0xC1FEFB4)->v) = 0xC1FEFCC;
+    }
+    *(unsigned int *)((((((struct o8_int *)0xC1FEFB4)->v)) + 0x0)) = (*(int *)((((((struct o4_int *)0xC1FEFB4)->v)) + 0x0)));
+    *(unsigned int *)((((((struct o8_int *)0xC1FEFB4)->v)) + 0x4)) = (*(int *)((((((struct o4_int *)0xC1FEFB4)->v)) + 0x4)));
+    *(unsigned int *)((((((struct o8_int *)0xC1FEFB4)->v)) + 0x8)) = (*(int *)((((((struct o4_int *)0xC1FEFB4)->v)) + 0x8)));
+    *(unsigned int *)((((((struct o8_int *)0xC1FEFB4)->v)) + 0xC)) = (*(int *)((((((struct o4_int *)0xC1FEFB4)->v)) + 0xC)));
+    *(unsigned int *)((((((struct o8_int *)0xC1FEFB4)->v)) + 0x10)) = (*(int *)((((((struct o4_int *)0xC1FEFB4)->v)) + 0x10)));
+    t0 = 0x0;
+    t1 = 0x0;
+    for (;;) {
+        t1 = (t1 + 0x1);
+        *(unsigned int *)(((t0 + 0xC1FF008) + 0x0)) = (*(int *)((((((struct o8_int *)0xC1FEFB4)->v)) + t0)));
+        t0 = (t0 + 0x4);
+        if ((unsigned int)t1 >= (unsigned int)0x5) {
+            break;
+        }
+    }
+    (((struct o0_uint *)0xC1FEFB4)->v) = (a4 & 0x1);
+    t0 = 0x0;
+    t1 = 0x0;
+    for (;;) {
+        t3 = (((struct o8_int *)0xC1FEFB4)->v);
+        t1 = (t1 + 0x1);
+        *(unsigned int *)(((t3 + t0) + 0x0)) = ((*(int *)(((t3 + t0) + 0x0))) + ((*(int *)((0xC1FF028 + t0))) << 2));
+        t2 = t0;
+        t0 = (t0 + 0x4);
+        if ((unsigned int)t1 >= (unsigned int)0x5) {
+            break;
+        }
+    }
+    return t2;
+}

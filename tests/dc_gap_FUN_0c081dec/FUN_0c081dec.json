@@ -1,0 +1,39 @@
+{
+ "dev": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "regs": {},
+   "calls": [
+    {
+     "r0": "00000016"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+     "r0": "00000005"
+    }
+   ],
+   "poke": {
+    "0C1FF550": "00b0f00c",
+    "0C1FF548": "ff00020002010001"
+   },
+   "about": "fuzz: 4 new instructions"
+  }
+ ],
+ "holdout": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  }
+ ]
+}

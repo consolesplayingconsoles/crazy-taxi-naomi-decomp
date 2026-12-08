@@ -1,0 +1,95 @@
+/* Straight-line functions with calls and guards (batch gen_ch): generated from the code and checked by tests. Calls are
+   to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
+
+struct o0_uint { unsigned int v; };
+struct o10_uint { char p[0x10]; unsigned int v; };
+struct o18_uint { char p[0x18]; unsigned int v; };
+struct o4_uint { char p[0x4]; unsigned int v; };
+struct o54_int { char p[0x54]; int v; };
+struct o8_uint { char p[0x8]; unsigned int v; };
+struct o80_int { char p[0x80]; int v; };
+struct o84_int { char p[0x84]; int v; };
+struct oC_uint { char p[0xC]; unsigned int v; };
+int snd_driver_upload(int a4, int a5);
+
+int snd_driver_upload(int a4, int a5)
+{
+    int stk[2];
+    int t3;
+
+    register int v0_3;
+    register int v0_0;
+    register int v0_1;
+    register int v0_2;
+    v0_0 = a4;
+    v0_1 = a5;
+    *(unsigned int *)(((int)stk + 4)) = v0_0;
+    *(unsigned int *)(((int)stk + 0)) = v0_1;
+    if (((*(int *)(((int)stk + 0))) != 0)) goto L_C06EEF6;
+    (((struct oC_uint *)0xC2BE0C8)->v) = 0x200000;
+    L_C06EF0E:;
+    *(volatile unsigned int *)0xA0702800 = (*(int *)(((int)stk + 0)));
+    t3 = *(volatile int *)0xA0702C00;
+    *(volatile unsigned int *)0xA0702C00 = (0x1 | (0xFFFE & t3));
+    v0_0 = (0xA0800000);
+    v0_1 = ((*(int *)(((int)stk + 4))));
+    v0_2 = (((((struct o54_int *)((*(int *)(((int)stk + 4)))))->v)));
+    v0_3 = (0x0);
+    L_C06EF3C:;
+    if (((unsigned int)v0_3 < (unsigned int)((unsigned int)v0_2 >> 2))) goto L_C06EF32;
+    *(volatile unsigned int *)0xA0800050 = (*(int *)(((int)stk + 0)));
+    v0_0 = (0xA0800060);
+    v0_3 = (0x0);
+    L_C06EF60:;
+    if (((unsigned int)v0_3 < (unsigned int)0x8)) goto L_C06EF52;
+    v0_0 = *(volatile int *)0xA0702C00;
+    *(volatile unsigned int *)0xA0702C00 = (v0_0 & 0xFFFE);
+    v0_3 = (0x0);
+    L_C06EFD8:;
+    if (((unsigned int)v0_3 < (unsigned int)0x8)) goto L_C06EF9C;
+    v0_3 = (0x0);
+    L_C06F024:;
+    if (((unsigned int)v0_3 < (unsigned int)0x8)) goto L_C06EFE4;
+    (((struct o4_uint *)0xC2BE0C8)->v) = (((((struct o84_int *)((*(int *)(((int)stk + 4)))))->v)) + 0xA0800000);
+    (((struct o8_uint *)0xC2BE0C8)->v) = (((((struct o80_int *)((*(int *)(((int)stk + 4)))))->v)) + 0xA0800010);
+    (((struct o0_uint *)0xC2BE0C8)->v) = 0xA0800400;
+    (((struct o10_uint *)0xC2BE0C8)->v) = 0x0;
+    (((struct o18_uint *)0xC2BE0C8)->v) = 0x0;
+    L_C06F060:;
+    v0_0 = *(volatile int *)0xA080005C;
+    if ((v0_0 == 0)) goto L_C06F060;
+    v0_0 = (0x0);
+    L_C06F06E:;
+    return v0_0;
+    L_C06EFE4:;
+    *(unsigned short *)(((unsigned char)((((v0_3 << 1) + v0_3) << 2) << 1) + 0xC2BE0F8)) = 0xFFFFFFFF;
+    *(unsigned int *)((((unsigned char)((((v0_3 << 1) + v0_3) << 2) << 1) + 0xC2BE0F8) + 0x8)) = 0xFFFFFFFF;
+    *(unsigned int *)((((unsigned char)((((v0_3 << 1) + v0_3) << 2) << 1) + 0xC2BE0F8) + 0x4)) = 0xFFFFFFFF;
+    v0_3 = ((v0_3 + 0x1));
+    goto L_C06F024;
+    L_C06EF9C:;
+    *(unsigned int *)(((signed char)(((v0_3 << 1) + v0_3) << 2) + 0xC2BE1B8)) = 0xFFFFFFFF;
+    *(unsigned int *)((((signed char)(((v0_3 << 1) + v0_3) << 2) + 0xC2BE1B8) + 0x4)) = 0x0;
+    *(unsigned int *)((((signed char)(((v0_3 << 1) + v0_3) << 2) + 0xC2BE1B8) + 0x8)) = 0x0;
+    v0_3 = ((v0_3 + 0x1));
+    goto L_C06EFD8;
+    L_C06EF52:;
+    *(unsigned int *)((v0_0 + 0x0)) = 0xFFFFFFFF;
+    if (((*(int *)((v0_0 + 0x0))) != -1)) goto L_C06EF52;
+    v0_0 = ((v0_0 + 0x4));
+    v0_3 = ((v0_3 + 0x1));
+    goto L_C06EF60;
+    L_C06EF32:;
+    *(unsigned int *)((v0_0 + 0x0)) = (*(int *)((v0_1 + 0x0)));
+    v0_0 = ((v0_0 + 0x4));
+    v0_1 = ((v0_1 + 0x4));
+    v0_3 = ((v0_3 + 0x1));
+    goto L_C06EF3C;
+    L_C06EEF6:;
+    if (((*(int *)(((int)stk + 0))) != 0x200)) goto L_C06EF08;
+    (((struct oC_uint *)0xC2BE0C8)->v) = 0x800000;
+    goto L_C06EF0E;
+    L_C06EF08:;
+    v0_0 = (0xFFFFFFFE);
+    goto L_C06F06E;
+}

@@ -1,0 +1,162 @@
+{
+ "dev": [
+  {
+   "about": "word FFFFFFFF, value 0",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "00000000"
+   },
+   "poke": {
+    "0C900068": "ffffffff"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 12345678, value -1",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "FFFFFFFF"
+   },
+   "poke": {
+    "0C900068": "78563412"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 55555555, value -2",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "FFFFFFFE"
+   },
+   "poke": {
+    "0C900068": "55555555"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word FFFFFFFF, value 5",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "00000005"
+   },
+   "poke": {
+    "0C900068": "ffffffff"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 12345678, value 2147483647",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "7FFFFFFF"
+   },
+   "poke": {
+    "0C900068": "78563412"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 55555555, value 6",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "00000006"
+   },
+   "poke": {
+    "0C900068": "55555555"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "word 00000000, value 1",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "00000001"
+   },
+   "poke": {
+    "0C900068": "00000000"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 80000001, value 2",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "00000002"
+   },
+   "poke": {
+    "0C900068": "01000080"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word AAAAAAAA, value 3",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "00000003"
+   },
+   "poke": {
+    "0C900068": "aaaaaaaa"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 00000000, value -7",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "FFFFFFF9"
+   },
+   "poke": {
+    "0C900068": "00000000"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word 80000001, value 2147483648",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "80000000"
+   },
+   "poke": {
+    "0C900068": "01000080"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  },
+  {
+   "about": "word AAAAAAAA, value -3",
+   "regs": {
+    "r4": "0C900000",
+    "r5": "FFFFFFFD"
+   },
+   "poke": {
+    "0C900068": "aaaaaaaa"
+   },
+   "real": [
+    "_bfsls"
+   ]
+  }
+ ]
+}

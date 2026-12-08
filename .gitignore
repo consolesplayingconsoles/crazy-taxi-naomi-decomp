@@ -1,0 +1,26 @@
+# Everything game-derived or SDK-derived stays local.
+1ST_READ.BIN
+*.bin
+*.zip
+*.sigs
+asm/
+objects.txt
+build/
+sdk-source/
+report*.txt
+sandbox/
+# the toolset: dc-decomp-kickoff's, at the version in KICKOFF (README, Tools); only this cart's own tools are the repo's: naomi_*, and
+# progress.py (the badge's hardware column is the NAOMI)
+tools/*
+!tools/progress.py
+!tools/1-2-baseline/
+tools/1-2-baseline/*
+!tools/1-2-baseline/naomi_*
+!tools/8-build/
+tools/8-build/*
+!tools/8-build/naomi_*
+.env
+.idea/
+.DS_Store
+__pycache__/
+state/

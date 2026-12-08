@@ -1,0 +1,86 @@
+[
+ {
+  "about": "counter 0",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "00000000"
+  }
+ },
+ {
+  "about": "counter 1",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "01000000"
+  }
+ },
+ {
+  "about": "counter 7",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "07000000"
+  }
+ },
+ {
+  "about": "counter 8",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "08000000"
+  }
+ },
+ {
+  "about": "counter 9",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "09000000"
+  }
+ },
+ {
+  "about": "counter -1",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "ffffffff"
+  }
+ },
+ {
+  "about": "counter -100",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "9cffffff"
+  }
+ },
+ {
+  "about": "counter 2147483647",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "ffffff7f"
+  }
+ },
+ {
+  "about": "counter 3",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "03000000"
+  }
+ },
+ {
+  "about": "counter 5",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "05000000"
+  }
+ },
+ {
+  "about": "counter 6",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "06000000"
+  }
+ },
+ {
+  "about": "counter 100",
+  "regs": {},
+  "poke": {
+   "0C2A5FB4": "64000000"
+  }
+ }
+]

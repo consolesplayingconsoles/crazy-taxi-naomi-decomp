@@ -1,0 +1,8 @@
+# The program's layout for the tools (tools/common/layout.py): <name> <start hex> [<end hex>]
+game    0C02109C 0C05F520    # the game's own code, what the build from C replaces: from the end of _start (the cart header's entry, 0C021000, stays where it is) to the NAOMI library
+fill    0C020500 0C021000    # stale code of another build left as filler between the cart header (its FF padding ends at 0C020500) and _start: nothing refers to it, the build may use it
+code    0C020000 0C095000    # cart header, _start, game code, NAOMI library, C runtime and SDK: the cases may not write there
+fixed   0C300000             # the first address a movable build may not move: the end of the program as the cart loads it (0C020000 + 2E0000). The RAM above it is named all over the program and is not mapped yet, so nothing there moves
+spare   0DFC0000 0E000000    # RAM the game never uses, past its three vertex lists (they start at 0DE00000 and end at 0DFC0000): the C that does not fit the game code goes here, and the cart loads it as a second block
+relocate_overflow_to_spare 1 # the image is sent to a NetDIMM, which loads the second block: the build may put what does not fit in spare
+headercopy 003FF000         # a cart offset, not an address: the copy of its header the cart carries. The game reads it at start (FUN_0c02b9d4) and compares one byte a frame with the header as loaded at 0C020000 (FUN_0c02b9fe), 0x500 bytes: the build writes its header there as well

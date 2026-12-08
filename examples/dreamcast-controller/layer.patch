@@ -1,0 +1,107 @@
+diff --git a/src/gen_z.c b/src/gen_z.c
+index ba6e9f8..c4a62d3 100644
+--- a/src/gen_z.c
++++ b/src/gen_z.c
+@@ -674,6 +674,32 @@ int InputUpdate(float f4, float f5, float f6, float f7, float f8)
+         t1 = (unsigned char)t1;
+         t1 = (t1 << 8);
+         t1 = (t1 | (unsigned char)(*(signed char *)((t5 + 0x0))));
++        /* pad layer: push 1 and 2 are the gears as well (the Dreamcast's A and B), for a player with no lever. The game reads the
++           gears as a lever, one of down (0x10, drive) and up (0x20, reverse) held: a press of push 1 or 2 holds that bit until the
++           other is pressed. A real lever (either bit set by the board) is left as it is and ends this, so its moment in neutral
++           between the two gears, which the game reads, stays. PAD_GEAR_LATCH (src/pad.h) keeps which: 0 nothing seen yet (drive),
++           0x8000 a lever, else the bit held. Player 1 only (t3 is already one ahead here). */
++        if (t3 == 1) {
++            int latch;
++            int pressed;
++            latch = *(unsigned short *)0xC288B8C;
++            pressed = t1 & ~(*(unsigned short *)((t2 + 0x2)));
++            if ((t1 & 0x30) != 0) {
++                latch = 0x8000;
++            } else {
++                if ((pressed & 0x2) != 0) {
++                    latch = 0x10;
++                }
++                if ((pressed & 0x1) != 0) {
++                    latch = 0x20;
++                }
++                if (latch == 0) {
++                    latch = 0x10;
++                }
++                t1 = (t1 | (latch & 0x30));
++            }
++            *(unsigned short *)0xC288B8C = latch;
++        }
+         *(unsigned short *)((t2 + 0x0)) = t1;
+         t1 = (*(short *)((t2 + 0x2)));
+         t1 = (~t1);
+diff --git a/src/mainloop.c b/src/mainloop.c
+index 4390e78..c2c09ea 100644
+--- a/src/mainloop.c
++++ b/src/mainloop.c
+@@ -62,7 +62,9 @@ void GameMainLoop(int a4, int a5, int a6, int a7)
+     FUN_0c06b9b0(R4);
+     FUN_0c06b3b8(0xC28810C);
+     v0_4 = ((int (*)(void))(InputUpdate))();
+-    if ((((unsigned short)(*(short *)(((*(int *)(((int)stk + 8))) + 0x4))) & 0x4000) == 0)) goto L_C02B858;
++    /* pad layer: push 4 no longer stops the game (a frame-step left in by the developers: push 4 paused, push 4 again resumed, push 5
++       ran one frame). Push 4 and 5 are the pad's Y and L now. Nothing sets the flag, so the stepping code below is never reached. */
++    goto L_C02B858;
+     v0_1 = ((*(signed char *)(((*(int *)(((int)stk + 4))) + 0x0))));
+     v0_3 = (0x1);
+     L_C02B858:;
+diff --git a/src/pad.h b/src/pad.h
+new file mode 100644
+index 0000000..7e45395
+--- /dev/null
++++ b/src/pad.h
+@@ -0,0 +1,49 @@
++/* pad layer: a Dreamcast pad on the standard JVS panel of player 1, for the mods' code. Every input the arcade game has keeps its
++   meaning while driving (the wheel, the two pedals, the gear lever on up/down, start); the rest of the panel carries the pad.
++
++       pad                    JVS player 1               in the car                  out of it
++       A, B                   push 1, 2                  drive, reverse gear         the mod's
++       X, Y                   push 3, 4                  -                           the mod's
++       L, R                   push 5, 6, or the brake    brake, accelerator          the mod's
++                              and accelerator past half
++       d-pad left, right      left, right                -                           the mod's (tools)
++       d-pad up, down         push 7, 8                  -                           the mod's (modes)
++       stick X                analog 0                   the wheel                   turn
++       stick Y                analog 3                   -                           walk
++       start                  start                      start                       start
++
++   Up and down are the lever and nothing else: it has no neutral, so one of them is always held.
++   InputUpdate (src/gen_z.c) builds the words each frame; InputReadJvs (src/gen_ck.c) copies the board's reply. */
++#ifndef PAD_H
++#define PAD_H
++
++#define PAD_HELD        (*(unsigned short *)0x0C288B74)     /* player 1: held */
++#define PAD_PRESSED     (*(unsigned short *)0x0C288B78)     /* pressed this frame */
++#define PAD_RELEASED    (*(unsigned short *)0x0C288B7A)     /* let go this frame */
++
++#define PAD_A           0x0002          /* push 1 */
++#define PAD_B           0x0001          /* push 2 */
++#define PAD_X           0x8000          /* push 3 */
++#define PAD_Y           0x4000          /* push 4 */
++#define PAD_BTN_L       0x2000          /* push 5 */
++#define PAD_BTN_R       0x1000          /* push 6 */
++#define PAD_UP          0x0800          /* push 7 */
++#define PAD_DOWN        0x0400          /* push 8 */
++#define PAD_LEFT        0x0008
++#define PAD_RIGHT       0x0004
++#define PAD_START       0x0080
++#define PAD_GEAR_DRIVE  0x0010          /* down: the lever, or held for push 1 by InputUpdate */
++#define PAD_GEAR_REVERSE 0x0020         /* up: the lever, or held for push 2 */
++
++/* the analog channels, 0..255 (InputUpdate keeps each one's high byte), and the first as the board sent it, 0..65535 */
++#define PAD_ANALOG(n)   (((unsigned char *)0x0C288B94)[n])
++#define PAD_STICK_XB    PAD_ANALOG(0)                       /* 128 = centre */
++#define PAD_STICK_X     (*(unsigned short *)0x0C2883BA)     /* 0x8000 = centre */
++#define PAD_STICK_Y     (*(unsigned short *)0x0C2883C0)     /* analog 3 */
++/* the triggers as the Dreamcast mods read them, 0..255, past 128 = pressed: the pedal, or 255 while its push button is held */
++#define PAD_R           ((PAD_HELD & PAD_BTN_R) ? 255 : PAD_ANALOG(1))
++#define PAD_L           ((PAD_HELD & PAD_BTN_L) ? 255 : PAD_ANALOG(2))
++
++#define PAD_GEAR_LATCH  (*(unsigned short *)0x0C288B8C)     /* InputUpdate's: see there. The fourth player's slot of the button words,
++                                                               which the game never fills (it asks the board for two players) */
++#endif

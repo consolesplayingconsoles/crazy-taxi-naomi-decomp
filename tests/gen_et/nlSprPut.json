@@ -1,0 +1,13 @@
+{
+ "dev": [
+  {
+   "about": "rescue: flips 0C06E3BC",
+   "regs": {},
+   "poke": {
+    "00000000": "ffff",
+    "0001FFFE": "ffff"
+   }
+  }
+ ],
+ "holdout": []
+}
